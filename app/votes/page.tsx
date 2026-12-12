@@ -72,7 +72,7 @@ export default async function VotesPage({ searchParams }: PageProps<"/votes">) {
         Votes by plan{areaPick && <span className="text-ink-soft"> in {areaPick}</span>}
       </h1>
       <p className="mt-2 text-sm text-ink-soft">
-        Which plans people like and which they don&apos;t. Best at the top, worst at the bottom. Score = 👍 minus 👎.
+        Plans from best to worst. Score = 👍 minus 👎.
       </p>
 
       {/* A GET form (client-side navigation, no full reload): the area lives in the URL (/votes?area=…) */}

@@ -180,9 +180,9 @@ export default async function Dashboard({ searchParams }: PageProps<"/">) {
           label="Made a plan"
           value={pct(plansBy.size, allProfiles.length)}
           note={`${plansBy.size} of ${allProfiles.length} users`}
-          about="Users who used the main feature in this period."
+          about="Users who made at least one plan in this period."
         />
-        <Stat label="Approval rate" value={pct(ups, votes.length)} note={`👍 ${ups} · 👎 ${votes.length - ups}`} about="Share of votes that are 👍: do people like the plans?" href="/votes" />
+        <Stat label="Approval rate" value={pct(ups, votes.length)} note={`👍 ${ups} · 👎 ${votes.length - ups}`} about="Share of votes that are 👍." href="/votes" />
       </div>
 
       {/* Cost and limit only; the bill by service, plans by model and estimates are on /costs */}
@@ -192,7 +192,7 @@ export default async function Dashboard({ searchParams }: PageProps<"/">) {
             label="This month's bill"
             value={money(googleBill)}
             note={`${googleMonth} / ${GOOGLE.freePerMonth.toLocaleString()} free Google searches used`}
-            about="What OutNYC really pays this month. Gemini is on the free tier ($0). Details on the Costs page."
+            about="What OutNYC pays this month. Gemini is on the free tier ($0). Details on the Costs page."
             href="/costs"
           />
           <Stat
@@ -207,7 +207,7 @@ export default async function Dashboard({ searchParams }: PageProps<"/">) {
 
       <Section title="Demand">
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          <Card title="Top neighborhoods" note="Where people plan their outings most.">
+          <Card title="Top neighborhoods" note="Where people make the most plans.">
             <BarList items={neighborhoods} unit="plans" />
           </Card>
           <Card title="Top categories" note="Kinds of places that end up in plans, counted per stop.">
@@ -251,7 +251,7 @@ export default async function Dashboard({ searchParams }: PageProps<"/">) {
               <p className="text-sm text-muted">No plan has a positive score yet.</p>
             )}
           </Card>
-          <Card title="Most active users" note="Your most engaged users, by plans made + votes given.">
+          <Card title="Most active users" note="Plans made plus votes given.">
             {active.length ? (
               <ol className="flex flex-col gap-3">
                 {active.map(({ profile, plans: made, votes: given }, i) => (
